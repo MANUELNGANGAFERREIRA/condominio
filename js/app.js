@@ -997,7 +997,6 @@ function renderPlanosDisponiveisScreen() {
     <div class="plans-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.25rem;margin-top:1rem;">
       ${planos.map(p => {
         const feats = (p.funcionalidades || '').split('\n').filter(Boolean);
-        const limite = p.limite_unidades && p.limite_unidades > 0 ? `Até ${p.limite_unidades} unidades` : 'Unidades ilimitadas';
         return `
           <article class="card plan-card" data-plano-id="${p.id}" style="display:flex;flex-direction:column;gap:.75rem;padding:1.25rem;">
             <div>
@@ -1008,7 +1007,6 @@ function renderPlanosDisponiveisScreen() {
               <div><strong style="font-size:1.4rem;">${formatNumber(p.preco_mensal)} Kz</strong><small> / mês</small></div>
               <div style="opacity:.75;font-size:.9rem;">ou ${formatNumber(p.preco_anual)} Kz / ano</div>
             </div>
-            <div style="font-size:.85rem;opacity:.8;">${limite}</div>
             <ul style="margin:0;padding-left:1.1rem;font-size:.9rem;flex:1;">
               ${feats.map(f => `<li>${f}</li>`).join('') || '<li>Funcionalidades padrão</li>'}
             </ul>

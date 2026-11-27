@@ -76,7 +76,7 @@ const ENTITIES = {
     role: 'admin',
     fields: [
       { key: 'tipo_pagamento', label: 'Tipo de Pagamento', type: 'text', required: true, placeholder: 'Ex.: Multicaixa Express' },
-      campoVisibilidade(),
+      { key: 'visibilidade', label: 'Visibilidade', type: 'toggle' },
     ],
     columns: ['tipo_pagamento', 'visibilidade'],
     endpoints: { list: 'GET /tipos-pagamento', create: 'POST /tipos-pagamento', update: 'PUT /tipos-pagamento/:id', remove: 'DELETE /tipos-pagamento/:id' },
@@ -102,16 +102,15 @@ const ENTITIES = {
       { key: 'descricao', label: 'Descrição', type: 'textarea', required: false },
       { key: 'preco_mensal', label: 'Preço mensal (Kz)', type: 'number', min: 1, required: true },
       { key: 'preco_anual', label: 'Preço anual (Kz)', type: 'number', min: 1, required: true },
-      { key: 'limite_unidades', label: 'Limite de unidades', type: 'number', min: 0, required: false, placeholder: '0 = ilimitado' },
       { key: 'funcionalidades', label: 'Funcionalidades (uma por linha)', type: 'textarea', required: false },
       { key: 'visibilidade', label: 'Estado', type: 'select', options: ['Ativo', 'Inativo'], required: true },
     ],
     columns: ['nome', 'descricao', 'preco_mensal', 'preco_anual', 'visibilidade'],
     endpoints: { list: 'GET /planos', create: 'POST /planos', update: 'PUT /planos/:id', remove: 'DELETE /planos/:id' },
     mock: [
-      { id: 1, nome: 'Plano Básico', descricao: 'Ideal para condomínios pequenos', preco_mensal: 15000, preco_anual: 150000, limite_unidades: 50, funcionalidades: 'Gestão de moradores\nMensalidades e taxas\nComunicados\nReservas de áreas comuns', visibilidade: 'Ativo' },
-      { id: 2, nome: 'Plano Pro', descricao: 'Para condomínios médios e grandes', preco_mensal: 45000, preco_anual: 450000, limite_unidades: 0, funcionalidades: 'Tudo do Básico\nSuporte prioritário\nRelatórios avançados\nMúltiplos prédios\nChat do condomínio\nVotações', visibilidade: 'Ativo' },
-      { id: 3, nome: 'Plano Enterprise', descricao: 'Solução completa com acompanhamento dedicado', preco_mensal: 90000, preco_anual: 900000, limite_unidades: 0, funcionalidades: 'Tudo do Pro\nGestor de conta dedicado\nIntegrações personalizadas\nSLA garantido\nFormação da equipa', visibilidade: 'Ativo' },
+      { id: 1, nome: 'Plano Básico', descricao: 'Ideal para condomínios pequenos', preco_mensal: 15000, preco_anual: 150000, funcionalidades: 'Gestão de moradores\nMensalidades e taxas\nComunicados\nReservas de áreas comuns', visibilidade: 'Ativo' },
+      { id: 2, nome: 'Plano Pro', descricao: 'Para condomínios médios e grandes', preco_mensal: 45000, preco_anual: 450000, funcionalidades: 'Tudo do Básico\nSuporte prioritário\nRelatórios avançados\nMúltiplos prédios\nChat do condomínio\nVotações', visibilidade: 'Ativo' },
+      { id: 3, nome: 'Plano Enterprise', descricao: 'Solução completa com acompanhamento dedicado', preco_mensal: 90000, preco_anual: 900000, funcionalidades: 'Tudo do Pro\nGestor de conta dedicado\nIntegrações personalizadas\nSLA garantido\nFormação da equipa', visibilidade: 'Ativo' },
     ],
   },
 
@@ -395,6 +394,7 @@ const ENTITIES = {
     label: 'Comunicados',
     labelSingular: 'Comunicado',
     role: 'sindico',
+    formLayout: 'single-column',
     fields: [
       { key: 'titulo', label: 'Título', type: 'text', required: true },
       { key: 'mensagem', label: 'Mensagem', type: 'textarea', required: true },
@@ -622,6 +622,7 @@ const ENTITIES = {
     label: 'Minhas Ocorrências',
     labelSingular: 'Ocorrência',
     role: 'morador',
+    formLayout: 'single-column',
     fields: [
       { key: 'titulo', label: 'Título', type: 'text', required: true },
       { key: 'descricao', label: 'Descrição', type: 'textarea', required: true },
@@ -743,7 +744,7 @@ const ENTITIES = {
 
   funcionariosCasa: {
     key:'funcionariosCasa',label:'Funcionários da Minha Casa',labelSingular:'Funcionário',role:'morador',
-    fields:[{key:'nome',label:'Nome',type:'text',required:true},{key:'funcao',label:'Função',type:'select',options:['Empregada doméstica','Jardineiro','Motorista','Cuidador','Outro'],required:true},{key:'documento',label:'Documento',type:'text',required:true},{key:'telefone',label:'Telefone',type:'tel',required:true},{key:'data_entrada',label:'Data de entrada',type:'date',required:true}],
+    fields:[{key:'nome',label:'Nome',type:'text',required:true},{key:'funcao',label:'Função',type:'select',options:['Empregada doméstica','Jardineiro','Motorista','Cuidador','Outro'],required:true},{key:'documento',label:'Número do Bilhete',type:'text',required:true},{key:'telefone',label:'Telefone',type:'tel',required:true},{key:'data_entrada',label:'Data de entrada',type:'date',required:true}],
     columns:['nome','funcao','documento','telefone','data_entrada'],endpoints:{list:'GET /morador/funcionarios-casa',create:'POST /morador/funcionarios-casa',update:'PUT /morador/funcionarios-casa/:id',remove:'DELETE /morador/funcionarios-casa/:id'},
     mock:[{id:1,nome:'Maria José',funcao:'Empregada doméstica',documento:'009876543LA042',telefone:'923 400 120',data_entrada:'2026-02-01',estado:'Ativo'},{id:2,nome:'Carlos Pedro',funcao:'Jardineiro',documento:'004321987LA042',telefone:'925 555 100',data_entrada:'2026-04-12',estado:'Ativo'}]
   },

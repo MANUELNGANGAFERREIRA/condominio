@@ -3333,6 +3333,7 @@ html[data-theme="dark"] .profile-theme-switch-dot { transform: translateX(20px);
   margin-top: 16px;
   align-items: start;
 }
+.crud-form.crud-form-single-column { grid-template-columns: minmax(0, 1fr); }
 .crud-form .form-row-full,
 .crud-form .form-actions {
   grid-column: 1 / -1;
@@ -3362,6 +3363,14 @@ html[data-theme="dark"] .profile-theme-switch-dot { transform: translateX(20px);
 .crud-form-image-right-layout > .form-fields-image-side > .form-row-image-right { grid-column: 1; }
 .crud-form-image-right-layout > .form-actions { grid-column: 1 / -1; }
 .form-row-image-right .upload-image-wrap { max-width: 100%; }
+.form-toggle-control { display: inline-flex; align-items: center; gap: 10px; min-height: 26px; }
+.form-toggle-switch { position: relative; display: inline-flex; width: 42px; height: 24px; flex: 0 0 42px; border: 1px solid var(--border-strong); border-radius: 999px; background: var(--surface-2); cursor: pointer; transition: background .18s ease, border-color .18s ease; }
+.form-toggle-switch input { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.form-toggle-knob { position: absolute; top: 2px; left: 2px; width: 18px; height: 18px; border-radius: 50%; background: var(--text-3); transition: transform .18s ease, background .18s ease; }
+.form-toggle-switch:has(input:checked) { border-color: var(--primary); background: var(--primary); }
+.form-toggle-switch:has(input:checked) .form-toggle-knob { transform: translateX(18px); background: #fff; }
+.form-toggle-switch:has(input:focus-visible) { outline: 2px solid var(--primary); outline-offset: 2px; }
+.form-toggle-state { color: var(--text-2); font-size: .84rem; font-weight: 600; }
 .ad-builder-form {
   grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
   gap: 14px 24px;

@@ -655,6 +655,31 @@ function buildForm(container, config) {
       return;
     }
 
+    if (field.type === 'toggle') {
+      const control = document.createElement('div');
+      control.className = 'form-toggle-control';
+      const toggle = document.createElement('label');
+      toggle.className = 'form-toggle-switch';
+      const input = document.createElement('input');
+      input.type = 'checkbox';
+      input.id = `field-${config.key}-${field.key}`;
+      input.name = field.key;
+      input.checked = currentVal !== 'Inativo';
+      input.setAttribute('aria-label', field.label);
+      const knob = document.createElement('span');
+      knob.className = 'form-toggle-knob';
+      knob.setAttribute('aria-hidden', 'true');
+      const state = document.createElement('span');
+      state.className = 'form-toggle-state';
+      state.textContent = input.checked ? 'Ativo' : 'Inativo';
+      input.addEventListener('change', () => { state.textContent = input.checked ? 'Ativo' : 'Inativo'; });
+      toggle.append(input, knob);
+      control.append(toggle, state);
+      row.appendChild(control);
+      appendFieldRow(row);
+      return;
+    }
+
     let input;
     if (field.type === 'textarea') {
       input = document.createElement('textarea');
@@ -749,6 +774,11 @@ function buildForm(container, config) {
         record[field.key] = el && el.checked;
         return;
       }
+      if (field.type === 'toggle') {
+        const el = form.querySelector(`[name="${field.key}"]`);
+        record[field.key] = el && el.checked ? 'Ativo' : 'Inativo';
+        return;
+      }
       if (field.type === 'poll-options') {
         const val = formData.get(field.key) || '';
         const opts = String(val).split('\n').map(s => s.trim()).filter(Boolean);
@@ -772,8 +802,8 @@ function buildForm(container, config) {
       }
     }
 
-    if (config.key === 'planos' && (Number(record.preco_mensal) <= 0 || Number(record.preco_anual) <= 0 || Number(record.limite_unidades) < 0)) {
-      showToast('Informe preços positivos e um limite de unidades igual ou superior a zero.');
+    if (config.key === 'planos' && (Number(record.preco_mensal) <= 0 || Number(record.preco_anual) <= 0)) {
+      showToast('Informe preços mensais e anuais positivos.');
       return;
     }
 
