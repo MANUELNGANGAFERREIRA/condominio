@@ -1088,7 +1088,9 @@ html[data-theme="dark"] .profile-theme-switch-dot { transform: translateX(20px);
 
 .crud-table-actions { display: flex; gap: 6px; }
 .rules-document-layout { grid-template-columns: minmax(0, 1fr); }
-.rules-document-cell { white-space: pre-wrap; line-height: 1.7; min-width: min(680px, 72vw); }
+.rules-document-layout .crud-table { width: 100%; min-width: 0; table-layout: fixed; }
+.rules-document-layout .crud-table .crud-table-actions-col { width: 96px; }
+.crud-table td.rules-document-cell { width: auto; max-width: 100%; min-width: 0; padding: 9px 10px; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; font-size: .84rem; }
 .rules-text-container { min-width: 0; }
 .rules-text-card { padding: 24px; }
 .rules-text-content { margin: 0; color: var(--text-1); font-size: .96rem; line-height: 1.8; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -3597,6 +3599,11 @@ html[data-theme="dark"] .profile-theme-switch-dot { transform: translateX(20px);
 .upload-image-avatar {
   max-width: 200px;
 }
+.upload-image-avatar .upload-empty { width: 100%; height: 100%; padding: 12px; gap: 7px; }
+.upload-avatar-placeholder { display: grid; place-items: center; width: 56px; height: 56px; color: var(--primary); }
+.upload-avatar-placeholder .icon { width: 56px; height: 56px; }
+.upload-image-avatar .upload-empty strong { font-size: .78rem; }
+.upload-image-avatar .upload-empty .upload-select-btn { margin-top: 0; }
 .upload-zone {
   position: relative;
   border: 2px dashed var(--border-strong);
@@ -4241,6 +4248,10 @@ html[data-theme="dark"] .profile-theme-switch-dot { transform: translateX(20px);
   }
   .ads-carousel-simple .ads-viewport {
     border-radius: 12px;
+    transition: height .25s ease;
+  }
+  .ads-carousel-simple .ads-track {
+    align-items: flex-start;
   }
   .ads-carousel-simple .ads-slide-media {
     width: 100%;
@@ -4249,6 +4260,7 @@ html[data-theme="dark"] .profile-theme-switch-dot { transform: translateX(20px);
     max-height: none;
     min-height: 0;
     padding: 0;
+    display: block;
   }
   .ads-carousel-simple .ads-slide-picture {
     height: auto;
@@ -4256,7 +4268,7 @@ html[data-theme="dark"] .profile-theme-switch-dot { transform: translateX(20px);
   .ads-carousel-simple .ads-slide-img {
     width: 100%;
     height: auto;
-    max-height: none;
+    max-height: clamp(150px, 56vw, 250px);
     object-fit: contain;
   }
   .ads-carousel-simple .ads-label {

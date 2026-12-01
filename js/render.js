@@ -340,7 +340,13 @@ function buildForm(container, config) {
     // Textos mais curtos nos cards de ADS para o conteúdo caber sem ultrapassar as bordas
     const isAdDesktop = field.key === 'imagem_desktop';
     const isAdMobile = field.key === 'imagem_mobile';
-    if (isAdDesktop || isAdMobile) {
+    if (field.avatar) {
+      empty.innerHTML = `
+        <div class="upload-avatar-placeholder">${typeof icon === 'function' ? icon('user', 56) : ''}</div>
+        <strong>Foto de perfil</strong>
+        <button type="button" class="btn btn-secondary btn-small upload-select-btn">Adicionar foto</button>
+      `;
+    } else if (isAdDesktop || isAdMobile) {
       empty.innerHTML = `
         <div class="upload-empty-icon">${typeof icon === 'function' ? icon('image', 22) : '📷'}</div>
         <strong>${isAdDesktop ? 'Imagem PC' : 'Imagem telemóvel'}</strong>
@@ -949,7 +955,7 @@ function buildTable(container, config) {
       const tr = document.createElement('tr');
       config.columns.forEach(c => {
         const td = document.createElement('td');
-        if (config.key === 'regrasView' && c === 'lista_regras') td.className = 'rules-document-cell';
+        if (['regras', 'regrasView'].includes(config.key) && c === 'lista_regras') td.className = 'rules-document-cell';
         if (config.key === 'ocorrencias' && c === 'descricao') {
           td.className = 'occurrence-description-cell';
           const openDetails = document.createElement('button');
@@ -1161,7 +1167,7 @@ function renderEntityScreen(entityKey) {
 
   const layout = document.createElement('div');
   layout.className = 'crud-layout';
-  if (config.key === 'regrasView') layout.classList.add('rules-document-layout');
+  if (['regras', 'regrasView'].includes(config.key)) layout.classList.add('rules-document-layout');
 
   if (!config.readonly) {
     const formContainer = document.createElement('div');

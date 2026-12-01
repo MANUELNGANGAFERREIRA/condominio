@@ -515,9 +515,27 @@ function renderAdsCarousel(body, role) {
     track.appendChild(slide);
   });
 
+  track.querySelectorAll('.ads-slide-img').forEach(image => {
+    image.addEventListener('load', () => {
+      if (image.closest('.ads-slide-simple') === track.children[current]) syncMobileViewportHeight();
+    });
+  });
+
+  function syncMobileViewportHeight() {
+    if (!window.matchMedia('(max-width: 700px)').matches) {
+      viewport.style.height = '';
+      return;
+    }
+    const activeSlide = track.children[current];
+    const media = activeSlide?.querySelector('.ads-slide-media');
+    const height = media?.getBoundingClientRect().height || 0;
+    if (height > 0) viewport.style.height = `${Math.ceil(height)}px`;
+  }
+
   function position(animate = true) {
     track.style.transition = animate ? 'transform .65s cubic-bezier(.22,.61,.36,1)' : 'none';
     track.style.transform = `translate3d(-${current * 100}%,0,0)`;
+    syncMobileViewportHeight();
   }
 
   function next() {
